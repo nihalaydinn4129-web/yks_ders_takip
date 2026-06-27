@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nihal Aydın – TYT Ders Takip</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap');
+
+  :root {
+    --rose:    #E8527A;
+    --rose-d:  #C73B60;
+    --pink:    #F7A8C0;
+    --lavender:#C9B3F5;
+    --lav-d:   #9B7DE8;
+    --mint:    #7EDDB8;
+    --mint-d:  #3DBB90;
+    --sky:     #82C8F5;
+    --gold:    #F5C842;
+    --bg:      #FDF5F8;
+    --card:    #FFFFFF;
+    --text:    #2D1A2E;
+    --muted:   #8B7490;
+    --border:  #F0E0EA;
+    --shadow:  0 4px 20px rgba(232,82,122,0.10);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== SPLASH ===== */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, #F7D6E8 0%, #E8B4D0 35%, #C9A8F0 70%, #A8C8F5 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #splash.hide { opacity:0; transform: scale(1.04); pointer-events:none; }
+
+  .splash-stars {
+    position: absolute; inset: 0; overflow: hidden; pointer-events:none;
+  }
+  .star {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    animation: twinkle 3s infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{ opacity:0.2; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.4); }
+  }
+
+  .splash-logo {
+    width: 120px; height: 120px;
+    background: white;
+    border-radius: 30px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 12px 40px rgba(200,80,150,0.30);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+
+  .splash-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #3D1560;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .splash-sub {
+    font-size: 1.1rem;
+    color: #6B3590;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .splash-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.55);
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 0.35rem 1.2rem;
+    font-size: 0.9rem;
+    color: #3D1560;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    backdrop-filter: blur(6px);
+  }
+  .splash-btn {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--lav-d) 100%);
+    color: white;
+    border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 800;
+    padding: 1rem 2.8rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(200,80,150,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .splash-btn:hover { transform:translateY(-3px); box-shadow: 0 12px 32px rgba(200,80,150,0.45); }
+  .splash-btn:active { transform:translateY(0); }
+
+  .splash-flowers {
+    margin-top: 2rem;
+    font-size: 2rem;
+    opacity: 0.6;
+    letter-spacing: 0.5rem;
+  }
+
+  /* ===== APP ===== */
+  #app { display: none; }
+  #app.show { display: block; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--lav-d) 100%);
+    padding: 1rem 1.2rem 1.4rem;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(200,80,150,0.20);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+  .header-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem; font-weight: 800;
+    color: white;
+  }
+  .header-name {
+    font-size: 0.75rem; color: rgba(255,255,255,0.8);
+    font-weight: 600; letter-spacing: 0.05em;
+  }
+  .header-avatar {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+
+  /* Günlük özet bar */
+  .daily-bar {
+    background: rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    display: flex; gap: 1rem; align-items: center;
+    backdrop-filter: blur(6px);
+  }
+  .daily-info { color: white; font-size: 0.82rem; font-weight: 700; flex: 1; }
+  .daily-info span { font-size: 1.1rem; }
+  .daily-progress-wrap { flex: 2; }
+  .daily-progress-label {
+    display: flex; justify-content: space-between;
+    color: rgba(255,255,255,0.85); font-size: 0.72rem; font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .daily-bar-track {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px; height: 10px; overflow: hidden;
+  }
+  .daily-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFE066, #FF9F43);
+    border-radius: 10px;
+    transition: width 0.6s ease;
+    min-width: 4px;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem;
+    background: none; border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--muted); cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn.active { color: var(--rose); border-bottom-color: var(--rose); }
+  .nav-btn .nav-icon { display: block; font-size: 1.2rem; margin-bottom: 0.1rem; }
+
+  /* CONTENT */
+  .content { padding: 1rem; max-width: 600px; margin: 0 auto; }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 1rem; font-weight: 800;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card-title .icon { font-size: 1.3rem; }
+
+  /* Streak + Stats */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .stat-box {
+    border-radius: 14px;
+    padding: 1rem 0.8rem;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem; font-weight: 800;
+    line-height: 1;
+  }
+  .stat-box .lbl { font-size: 0.72rem; font-weight: 700; margin-top: 0.2rem; opacity: 0.75; }
+  .stat-pink  { background: #FEE8F0; color: var(--rose-d); }
+  .stat-lav   { background: #EDE8FE; color: var(--lav-d); }
+  .stat-mint  { background: #E5F9F1; color: var(--mint-d); }
+  .stat-gold  { background: #FEF7E0; color: #C89000; }
+
+  /* Ders kartları */
+  .lesson-card {
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.85rem;
+    display: flex; gap: 1rem; align-items: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 2px solid transparent;
+  }
+  .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,80,150,0.12); }
+  .lesson-card.done { opacity: 0.6; }
+  .lesson-card.done .lesson-title { text-decoration: line-through; }
+
+  .lc-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .lc-body { flex: 1; min-width: 0; }
+  .lesson-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 0.25rem; }
+  .lesson-meta { font-size: 0.73rem; color: var(--muted); font-weight: 600; }
+  .lesson-dur {
+    font-size: 0.82rem; font-weight: 800;
+    color: white;
+    background: var(--rose);
+    border-radius: 20px;
+    padding: 0.25rem 0.7rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Progress bar ders */
+  .prog-wrap { margin-top: 0.5rem; }
+  .prog-track { background: #F0E0EA; border-radius: 6px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 6px; transition: width 0.5s; }
+  .prog-label { font-size: 0.68rem; color: var(--muted); font-weight: 700; margin-top: 0.2rem; }
+
+  /* Checkbox */
+  .check-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2.5px solid var(--border);
+    background: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .check-btn.checked { background: var(--mint); border-color: var(--mint-d); }
+
+  /* Günlük Plan */
+  .plan-day {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+  }
+  .plan-day-header {
+    padding: 0.85rem 1.1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+  }
+  .plan-day-title { font-size: 0.95rem; font-weight: 800; }
+  .plan-day-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .plan-day-badge {
+    background: var(--rose);
+    color: white; border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.72rem; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .plan-day-body { display: none; padding: 0 1.1rem 1rem; }
+  .plan-day.open .plan-day-body { display: block; }
+
+  .plan-slot {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-slot:last-child { border-bottom: none; }
+  .slot-time { font-size: 0.72rem; color: var(--muted); font-weight: 700; width: 55px; flex-shrink:0; padding-top:2px; }
+  .slot-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink:0; margin-top:4px; }
+  .slot-info { flex: 1; }
+  .slot-subj { font-size: 0.82rem; font-weight: 800; }
+  .slot-desc { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .slot-dur { font-size: 0.72rem; font-weight: 800; color: var(--rose); }
+
+  /* Video listesi */
+  .video-item {
+    display: flex; gap: 0.75rem; align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .video-item:last-child { border-bottom: none; }
+  .video-num {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--bg); border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 800; color: var(--muted);
+    flex-shrink: 0;
+  }
+  .video-num.watched { background: var(--mint); border-color: var(--mint-d); color: white; }
+  .video-title { flex: 1; font-size: 0.78rem; font-weight: 700; line-height: 1.35; }
+  .video-time { font-size: 0.72rem; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+
+  /* Motivasyon */
+  .motiv-card {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--lav-d) 100%);
+    border-radius: 20px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .motiv-card .emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .motiv-card .text { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+  .motiv-card .author { font-size: 0.78rem; opacity: 0.75; margin-top: 0.4rem; }
+
+  /* Genel ilerleme */
+  .overall-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .overall-item:last-child { border-bottom: none; }
+  .ov-icon { font-size: 1.3rem; width: 32px; text-align: center; }
+  .ov-name { flex: 1; font-size: 0.82rem; font-weight: 800; }
+  .ov-right { text-align: right; }
+  .ov-pct { font-size: 0.82rem; font-weight: 800; color: var(--rose); }
+  .ov-cnt { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+
+  .ov-track { flex: 2; background: var(--bg); border-radius: 6px; height: 8px; overflow: hidden; }
+  .ov-fill { height: 100%; border-radius: 6px; transition: width 0.5s; }
+
+  /* Renk sınıfları */
+  .c-mat  { background:#FEE8F0; color:#C73B60; }   .b-mat  { background: var(--rose); }
+  .c-geo  { background:#EDE8FE; color:#7A5CC0; }   .b-geo  { background: var(--lav-d); }
+  .c-fiz  { background:#E0F0FF; color:#2874A6; }   .b-fiz  { background: var(--sky); }
+  .c-kim  { background:#E5F9F1; color:#1A8870; }   .b-kim  { background: var(--mint-d); }
+  .c-bio  { background:#FFF3E0; color:#C0620F; }   .b-bio  { background: #FF9F43; }
+  .c-tur  { background:#FCE4EC; color:#AD1457; }   .b-tur  { background: #E91E63; }
+  .c-tar  { background:#FFF8E1; color:#B7860B; }   .b-tar  { background: var(--gold); }
+  .c-cog  { background:#E8F5E9; color:#2E7D32; }   .b-cog  { background: #4CAF50; }
+  .c-fel  { background:#F3E5F5; color:#7B1FA2; }   .b-fel  { background: #9C27B0; }
+  .c-din  { background:#E3F2FD; color:#1565C0; }   .b-din  { background: #2196F3; }
+  .c-har  { background:#EFEBE9; color:#5D4037; }   .b-har  { background: #795548; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: white;
+    padding: 0.7rem 1.5rem; border-radius: 30px;
+    font-size: 0.85rem; font-weight: 700;
+    opacity: 0; transition: all 0.3s;
+    z-index: 999; white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 2px solid var(--border);
+    display: flex;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .bn-btn {
+    flex: 1; background: none; border: none;
+    font-family: 'Nunito', sans-serif;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 0.64rem; font-weight: 700;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .bn-btn .bi { font-size: 1.4rem; margin-bottom: 0.1rem; }
+  .bn-btn.active { color: var(--rose); }
+
+  .page-pad { padding-bottom: 5rem; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-stars" id="starsContainer"></div>
+  <div class="splash-logo">📚</div>
+  <div class="splash-name">Nihal Aydın</div>
+  <div class="splash-sub">TYT Hazırlık Sistemi</div>
+  <div class="splash-badge">✨ 2026 – 2027 ✨</div>
+  <button class="splash-btn" onclick="startApp()">Haydi Başlayalım 🚀</button>
+  <div class="splash-flowers">🌸 🌷 🌺</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-title">📖 TYT Takip</div>
+        <div class="header-name">Nihal Aydın</div>
+      </div>
+      <div class="header-avatar">👩‍🎓</div>
+    </div>
+    <div class="daily-bar">
+      <div class="daily-info">
+        <div style="font-size:0.7rem;opacity:0.8">Bugün</div>
+        <div><span id="todayMin">0</span> dk</div>
+      </div>
+      <div class="daily-progress-wrap">
+        <div class="daily-progress-label">
+          <span>Günlük Hedef</span>
+          <span id="dailyPct">0%</span>
+        </div>
+        <div class="daily-bar-track">
+          <div class="daily-bar-fill" id="dailyFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('home', this)">
+      <span class="nav-icon">🏠</span> Ana Sayfa
+    </button>
+    <button class="nav-btn" onclick="showSection('plan', this)">
+      <span class="nav-icon">📅</span> Günlük Plan
+    </button>
+    <button class="nav-btn" onclick="showSection('dersler', this)">
+      <span class="nav-icon">📚</span> Dersler
+    </button>
+    <button class="nav-btn" onclick="showSection('videolar', this)">
+      <span class="nav-icon">▶️</span> Videolar
+    </button>
+    <button class="nav-btn" onclick="showSection('ilerleme', this)">
+      <span class="nav-icon">📊</span> İlerleme
+    </button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content page-pad">
+
+    <!-- ANA SAYFA -->
+    <div class="section active" id="sec-home">
+      <div class="motiv-card" id="motivCard">
+        <div class="emoji">💪</div>
+        <div class="text" id="motivText">Bugün ne kadar çok öğrenirsen, yarın o kadar güçlü olursun!</div>
+        <div class="author">— Nihal için 🌸</div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:1rem">
+        <div class="stat-box stat-pink">
+          <div class="val" id="streakVal">0</div>
+          <div class="lbl">🔥 Günlük Seri</div>
+        </div>
+        <div class="stat-box stat-lav">
+          <div class="val" id="totalDoneVal">0</div>
+          <div class="lbl">✅ Tamamlanan</div>
+        </div>
+        <div class="stat-box stat-mint">
+          <div class="val" id="totalHours">0</div>
+          <div class="lbl">⏱️ Toplam Saat</div>
+        </div>
+        <div class="stat-box stat-gold">
+          <div class="val" id="totalPct">0%</div>
+          <div class="lbl">🎯 Genel İlerleme</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📅</span> Bugünkü Dersler</div>
+        <div id="todayLessons"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">💡</span> Ders Dağılımı</div>
+        <div id="homeOverall"></div>
+      </div>
+    </div>
+
+    <!-- GÜNLÜK PLAN -->
+    <div class="section" id="sec-plan">
+      <div class="card" style="background:linear-gradient(135deg,#FEE8F0,#EDE8FE);border:none">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--rose-d)">📌 Günlük Kural</div>
+        <div style="font-size:0.78rem;color:var(--text);margin-top:0.3rem;font-weight:600">
+          Her gün <strong>minimum 120 dakika</strong>, maksimum <strong>180 dakika</strong> ders yapılacak.<br>
+          Farklı dersler birleştirilerek dengeli bir program oluşturuldu.
+        </div>
+      </div>
+      <div id="planContainer"></div>
+    </div>
+
+    <!-- DERSLER -->
+    <div class="section" id="sec-dersler">
+      <div id="derslerContainer"></div>
+    </div>
+
+    <!-- VIDEOLAR -->
+    <div class="section" id="sec-videolar">
+      <div style="margin-bottom:0.8rem">
+        <select id="videoSelect" onchange="showVideos(this.value)"
+          style="width:100%;padding:0.75rem 1rem;border-radius:12px;border:2px solid var(--border);
+          font-family:'Nunito',sans-serif;font-size:0.88rem;font-weight:700;color:var(--text);
+          background:white;outline:none;cursor:pointer;">
+        </select>
+      </div>
+      <div class="card" id="videoListCard">
+        <div id="videoList"></div>
+      </div>
+    </div>
+
+    <!-- İLERLEME -->
+    <div class="section" id="sec-ilerleme">
+      <div class="card">
+        <div class="card-title"><span class="icon">📊</span> Ders Bazlı İlerleme</div>
+        <div id="ilerlemeList"></div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#E8F5E9,#E3F2FD);border:none">
+        <div style="font-size:0.82rem;font-weight:800;color:#2E7D32;margin-bottom:0.5rem">🎓 TYT'ye Kalan Toplam Süre</div>
+        <div id="toplamKalan" style="font-size:0.78rem;color:var(--text);font-weight:600;line-height:1.8"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🏆</span> Rozetler</div>
+        <div id="rozetler" style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// VERİ
+// ============================================================
+const DERSLER = [
+  {
+    id:'mat', ad:'Matematik', icon:'➕', renk:'c-mat', bar:'b-mat',
+    toplamVideo:259, toplamDak: 3*24*60 + 4*60,
+    aciklama:'Temel Kavramlar, Denklemler, Fonksiyonlar, İstatistik...',
+    kategoriler:['Temel Kavramlar','Sayılar','Denklemler','Fonksiyonlar','Sayma','Olasılık','Mantık','Polinom']
+  },
+  {
+    id:'geo', ad:'Geometri', icon:'📐', renk:'c-geo', bar:'b-geo',
+    toplamVideo:112, toplamDak: 2*24*60 + 9*60 + 13,
+    aciklama:'Üçgen, Dörtgen, Çember, Analitik Geometri...',
+    kategoriler:['Açılar','Üçgen','Dörtgenler','Çember','Analitik']
+  },
+  {
+    id:'fiz', ad:'Fizik', icon:'⚡', renk:'c-fiz', bar:'b-fiz',
+    toplamVideo:119, toplamDak: 2*24*60 + 7*60 + 21,
+    aciklama:'Hareket, Kuvvet, Enerji, Optik, Dalgalar...',
+    kategoriler:['Madde','Hareket','Kuvvet','Enerji','Isı','Elektrik','Optik','Dalgalar']
+  },
+  {
+    id:'kim', ad:'Kimya', icon:'🧪', renk:'c-kim', bar:'b-kim',
+    toplamVideo:49, toplamDak: 1*24*60 + 10*60 + 13,
+    aciklama:'Atom, Periyodik Sistem, Bağlar, Mol, Asit-Baz...',
+    kategoriler:['Atom Modelleri','Periyodik Sistem','Kimyasal Bağlar','Mol Hesabı','Çözeltiler','Asit-Baz']
+  },
+  {
+    id:'bio', ad:'Biyoloji', icon:'🧬', renk:'c-bio', bar:'b-bio',
+    toplamVideo:80, toplamDak: 1*24*60 + 17*60 + 54,
+    aciklama:'Hücre, Ekoloji, Kalıtım, Bölünme...',
+    kategoriler:['Bileşikler','Hücre','Ekoloji','Sınıflandırma','Bölünme','Kalıtım']
+  },
+  {
+    id:'tur', ad:'Türkçe', icon:'📝', renk:'c-tur', bar:'b-tur',
+    toplamVideo:46, toplamDak: 1*24*60 + 9*60 + 21,
+    aciklama:'Ses Bilgisi, Yazım, Sözcük, Cümle, Paragraf...',
+    kategoriler:['Ses Bilgisi','Yazım Kuralları','Noktalama','Sözcükte Yapı','Kelime Türleri','Cümle','Paragraf']
+  },
+  {
+    id:'tar', ad:'Tarih', icon:'🏛️', renk:'c-tar', bar:'b-tar',
+    toplamVideo:76, toplamDak: 26*60 + 51,
+    aciklama:'İlk Çağ\'dan Cumhuriyet\'e Türk ve Dünya Tarihi...',
+    kategoriler:['İlk Çağlar','İslam Medeniyeti','Selçuklu','Osmanlı','Kurtuluş Savaşı','Cumhuriyet']
+  },
+  {
+    id:'cog', ad:'Coğrafya', icon:'🌍', renk:'c-cog', bar:'b-cog',
+    toplamVideo:59, toplamDak: 1*24*60 + 11*60 + 32,
+    aciklama:'İklim, Yer Şekilleri, Nüfus, Ekonomi...',
+    kategoriler:['İklim','Yer Şekilleri','Sular','Toprak-Bitki','Nüfus','Ekonomi','Harita']
+  },
+  {
+    id:'fel', ad:'Felsefe', icon:'🤔', renk:'c-fel', bar:'b-fel',
+    toplamVideo:112, toplamDak: 1*24*60 + 5*60 + 17,
+    aciklama:'Bilgi, Varlık, Ahlak, Sanat, Din, Siyaset Felsefesi...',
+    kategoriler:['Felsefeye Giriş','Bilgi Felsefesi','Varlık Felsefesi','Ahlak Felsefesi','Sanat','Din','Siyaset','Bilim','Felsefe Tarihi']
+  },
+  {
+    id:'din', ad:'Din Kültürü', icon:'☪️', renk:'c-din', bar:'b-din',
+    toplamVideo:15, toplamDak: 6*60 + 53,
+    aciklama:'İnanç, İbadet, Dünya Dinleri, Kur\'an...',
+    kategoriler:['İnanç','İbadet','Dünya Dinleri','Kur\'an','Hz. Muhammed','İslam Düşüncesi']
+  },
+  {
+    id:'har', ad:'Harita', icon:'🗺️', renk:'c-har', bar:'b-har',
+    toplamVideo:33, toplamDak: 8*60 + 0,
+    aciklama:'Coğrafya Harita Çalışmaları...',
+    kategoriler:['Fiziki Haritalar','Beşeri Haritalar','Türkiye Haritaları']
+  }
+];
+
+const VIDEOLAR = {
+  mat: [
+    {n:1,t:'Temel Kavramlar – Sayı Kümeleri',s:'26:15'},{n:2,t:'Temel Kavramlar – Özdeşlikler',s:'27:07'},
+    {n:3,t:'Tek ve Çift Sayılar',s:'25:58'},{n:4,t:'Ardışık Sayılar',s:'35:21'},
+    {n:5,t:'Faktöriyel',s:'39:07'},{n:6,t:'Asal Sayılar',s:'28:51'},
+    {n:7,t:'Sayı Basamakları',s:'27:23'},{n:8,t:'Bölme ve Bölünebilme',s:'25:59'},
+    {n:9,t:'Asal Çarpanlara Ayırma',s:'38:14'},{n:10,t:'EBOB EKOK',s:'36:03'},
+    {n:11,t:'Rasyonel Sayılar',s:'29:41'},{n:12,t:'Birinci Dereceden Denklemler',s:'38:31'},
+    {n:13,t:'Eşitsizlikler',s:'27:21'},{n:14,t:'Mutlak Değer',s:'48:24'},
+    {n:15,t:'Üslü Sayılar',s:'29:06'},{n:16,t:'Köklü Sayılar',s:'40:34'},
+    {n:17,t:'Oran Orantı',s:'23:12'},{n:18,t:'Yüzde Problemleri',s:'19:59'},
+    {n:19,t:'Hız Problemleri',s:'24:29'},{n:20,t:'İşçi Problemleri',s:'38:46'},
+    {n:21,t:'Karışım Problemleri',s:'30:05'},{n:22,t:'Kümeler',s:'21:09'},
+    {n:23,t:'Fonksiyon Tanımı',s:'27:11'},{n:24,t:'Fonksiyon Çeşitleri',s:'30:11'},
+    {n:25,t:'Sayma ve Permütasyon',s:'31:28'},{n:26,t:'Kombinasyon',s:'25:56'},
+    {n:27,t:'Olasılık',s:'21:19'},{n:28,t:'Mantık',s:'18:33'},
+    {n:29,t:'Polinom',s:'30:01'},{n:30,t:'2. Derece Denklemler',s:'21:34'}
+  ],
+  geo: [
+    {n:1,t:'Doğruda Açı – Giriş',s:'21:01'},{n:2,t:'Üçgende Açı – Temel Özellikler',s:'43:38'},
+    {n:3,t:'Dik Üçgen – Pisagor',s:'29:48'},{n:4,t:'Dik Üçgen – Öklit',s:'22:49'},
+    {n:5,t:'İkizkenar Üçgen',s:'22:48'},{n:6,t:'Eşkenar Üçgen',s:'17:00'},
+    {n:7,t:'Üçgende Açıortay',s:'28:55'},{n:8,t:'Üçgende Kenarortay',s:'24:46'},
+    {n:9,t:'Üçgende Benzerlik',s:'24:47'},{n:10,t:'Üçgende Alan',s:'29:32'},
+    {n:11,t:'Çokgenler',s:'20:19'},{n:12,t:'Dörtgenler',s:'18:13'},
+    {n:13,t:'Yamuk',s:'21:45'},{n:14,t:'Paralelkenar',s:'18:34'},
+    {n:15,t:'Kare ve Dikdörtgen',s:'18:40'},{n:16,t:'Çemberde Açı',s:'19:53'},
+    {n:17,t:'Çemberde Uzunluk',s:'8:11'},{n:18,t:'Dairenin Alanı',s:'16:18'},
+    {n:19,t:'Nokta Analitiği',s:'1:59:56'},{n:20,t:'Doğru Analitiği',s:'4:16:40'}
+  ],
+  fiz: [
+    {n:1,t:'Fizik Bilimine Giriş',s:'27:35'},{n:2,t:'Madde ve Özellikleri – Kütle',s:'30:11'},
+    {n:3,t:'Madde – Özkütle',s:'24:34'},{n:4,t:'Hareket – Temel Kavramlar',s:'36:54'},
+    {n:5,t:'Düzgün Doğrusal Hareket',s:'32:29'},{n:6,t:'Hareket – İvme',s:'30:10'},
+    {n:7,t:'Kuvvet – Newton Yasaları',s:'36:57'},{n:8,t:'Sürtünme Kuvveti',s:'30:27'},
+    {n:9,t:'İş, Güç, Enerji',s:'28:52'},{n:10,t:'Isı ve Sıcaklık',s:'30:48'},
+    {n:11,t:'Hal Değişimi',s:'40:31'},{n:12,t:'Genleşme',s:'22:33'},
+    {n:13,t:'Elektrostatik',s:'19:40'},{n:14,t:'Elektrik Devreleri',s:'41:51'},
+    {n:15,t:'Manyetizma',s:'34:03'},{n:16,t:'Basınç',s:'29:28'},
+    {n:17,t:'Kaldırma Kuvveti',s:'34:17'},{n:18,t:'Optik – Yansıma',s:'33:51'},
+    {n:19,t:'Mercekler',s:'33:01'},{n:20,t:'Dalgalar',s:'34:14'}
+  ],
+  kim: [
+    {n:1,t:'Simyadan Kimyaya',s:'51:33'},{n:2,t:'Kimyanın Sembolik Dili',s:'40:46'},
+    {n:3,t:'İş Sağlığı ve Güvenliği',s:'29:59'},{n:4,t:'Atom Modelleri',s:'39:21'},
+    {n:5,t:'Periyodik Sistem',s:'45:18'},{n:6,t:'Periyodik Özellikler',s:'40:28'},
+    {n:7,t:'Kimyasal Bağlar',s:'26:03'},{n:8,t:'İyonik Bağ',s:'50:25'},
+    {n:9,t:'Kovalent Bağ',s:'32:21'},{n:10,t:'Zayıf Etkileşimler',s:'1:01:38'},
+    {n:11,t:'Maddenin Halleri',s:'33:26'},{n:12,t:'Gazlar',s:'44:52'},
+    {n:13,t:'Kimyanın Temel Kanunları',s:'26:14'},{n:14,t:'Mol Kavramı',s:'47:11'},
+    {n:15,t:'Kimyasal Tepkimeler',s:'51:26'},{n:16,t:'Karışımlar',s:'51:24'},
+    {n:17,t:'Çözeltiler ve Derişim',s:'51:33'},{n:18,t:'Asitler ve Bazlar',s:'55:20'},
+    {n:19,t:'Asit-Baz Tepkimeleri',s:'50:01'},{n:20,t:'Kimya Her Yerde',s:'1:04:22'}
+  ],
+  bio: [
+    {n:1,t:'Canlıların Genel Özellikleri',s:'34:36'},{n:2,t:'İnorganik Bileşikler',s:'31:56'},
+    {n:3,t:'Karbohidratlar',s:'53:34'},{n:4,t:'Lipitler (Yağlar)',s:'27:17'},
+    {n:5,t:'Proteinler',s:'44:36'},{n:6,t:'Enzimler',s:'36:05'},
+    {n:7,t:'Nükleik Asitler – DNA',s:'30:18'},{n:8,t:'RNA ve ATP',s:'19:37'},
+    {n:9,t:'Hücre ve Hücre Zarı',s:'39:40'},{n:10,t:'Pasif Taşıma',s:'1:03:55'},
+    {n:11,t:'Organeller',s:'32:34'},{n:12,t:'Ekoloji',s:'27:16'},
+    {n:13,t:'Besin Zinciri',s:'22:52'},{n:14,t:'Madde Döngüleri',s:'13:46'},
+    {n:15,t:'Canlıların Sınıflandırılması',s:'26:33'},{n:16,t:'Omurgasız Hayvanlar',s:'34:43'},
+    {n:17,t:'Mitoz Bölünme',s:'45:01'},{n:18,t:'Mayoz Bölünme',s:'46:08'},
+    {n:19,t:'Kalıtım',s:'50:14'},{n:20,t:'Kan Grupları',s:'33:59'}
+  ],
+  tur: [
+    {n:1,t:'Ses Bilgisi 1',s:'59:53'},{n:2,t:'Ses Bilgisi 2',s:'1:08:30'},
+    {n:3,t:'Ses Bilgisi 3',s:'45:16'},{n:4,t:'Yazım Kuralları 1',s:'47:53'},
+    {n:5,t:'Yazım Kuralları 2',s:'49:09'},{n:6,t:'Noktalama İşaretleri',s:'38:18'},
+    {n:7,t:'Sözcükte Yapı 1',s:'41:27'},{n:8,t:'Sözcükte Yapı 2',s:'57:30'},
+    {n:9,t:'İsim (Ad)',s:'49:25'},{n:10,t:'Sıfat',s:'47:50'},
+    {n:11,t:'Zamir (Adıl)',s:'31:20'},{n:12,t:'Tamlamalar',s:'1:14:22'},
+    {n:13,t:'Zarf (Belirteç)',s:'1:00:33'},{n:14,t:'Bağlaç – Ünlem',s:'32:19'},
+    {n:15,t:'Kip ve Çekim',s:'57:14'},{n:16,t:'Fiilimsiler',s:'39:44'},
+    {n:17,t:'Fiilde Çatı',s:'51:22'},{n:18,t:'Cümlenin Ögeleri',s:'28:36'},
+    {n:19,t:'Cümle Türleri',s:'23:55'},{n:20,t:'Anlatım Bozuklukları',s:'58:45'},
+    {n:21,t:'Sözcükte Anlam',s:'1:14:59'},{n:22,t:'Paragrafta Anlam',s:'23:55'}
+  ],
+  tar: [
+    {n:1,t:'Tarih ve Zaman',s:'49:44'},{n:2,t:'İnsanlığın İlk Dönemleri',s:'56:03'},
+    {n:3,t:'İlk ve Orta Çağlarda Türk Dünyası',s:'53:08'},{n:4,t:'İslam Medeniyetinin Doğuşu',s:'26:15'},
+    {n:5,t:'Türklerin İslamiyeti Kabulü',s:'25:19'},{n:6,t:'Selçuklu',s:'51:06'},
+    {n:7,t:'Beylikten Devlete Osmanlı',s:'29:10'},{n:8,t:'Dünya Gücü Osmanlı',s:'30:09'},
+    {n:9,t:'Osmanlı Merkez Teşkilatı',s:'20:07'},{n:10,t:'Klasik Çağda Osmanlı',s:'19:58'},
+    {n:11,t:'Değişen Dünya Dengeleri',s:'30:06'},{n:12,t:'Değişim Çağında Avrupa',s:'17:54'},
+    {n:13,t:'Devrimler Çağı',s:'23:35'},{n:14,t:'Uluslararası İlişkiler',s:'30:23'},
+    {n:15,t:'Sosyoekonomik Değişimler',s:'17:13'},{n:16,t:'20. Yüzyıl Başları',s:'25:50'},
+    {n:17,t:'Milli Mücadele 1',s:'24:28'},{n:18,t:'Milli Mücadele 2',s:'37:25'},
+    {n:19,t:'Milli Mücadele 3',s:'30:20'},{n:20,t:'Atatürk ve Türk İnkılabı',s:'24:17'},
+    {n:21,t:'İki Savaş Arası Türkiye',s:'15:49'},{n:22,t:'II. Dünya Savaşı',s:'18:13'}
+  ],
+  cog: [
+    {n:1,t:'Doğa ve İnsan',s:'43:31'},{n:2,t:'Coğrafyanın Tarihi Gelişimi',s:'23:57'},
+    {n:3,t:'Atmosferin Katmanları',s:'37:33'},{n:4,t:'Sıcaklık',s:'36:22'},
+    {n:5,t:'Basınç ve Rüzgarlar',s:'1:05:05'},{n:6,t:'Nem ve Yağış',s:'47:48'},
+    {n:7,t:'İklim Tipleri',s:'52:51'},{n:8,t:'Türkiye İklimi',s:'42:50'},
+    {n:9,t:'Dünya\'nın Tektonik Oluşumu',s:'44:20'},{n:10,t:'İç Kuvvetler',s:'38:33'},
+    {n:11,t:'Dış Kuvvetler',s:'42:46'},{n:12,t:'Türkiye Yer Şekilleri',s:'42:40'},
+    {n:13,t:'Sular',s:'35:49'},{n:14,t:'Toprak ve Bitkiler',s:'49:53'},
+    {n:15,t:'Dünyada Yerleşme',s:'34:37'},{n:16,t:'Nüfus',s:'37:10'},
+    {n:17,t:'Göçler',s:'46:23'},{n:18,t:'Harita Bilgisi',s:'1:25:47'}
+  ],
+  fel: [
+    {n:1,t:'Felsefeyle Tanışma',s:'21:31'},{n:2,t:'Bilgi Felsefesi 1',s:'37:03'},
+    {n:3,t:'Bilgi Felsefesi 2',s:'24:08'},{n:4,t:'Varlık Felsefesi',s:'18:34'},
+    {n:5,t:'Ahlak Felsefesi',s:'26:15'},{n:6,t:'Sanat Felsefesi',s:'26:57'},
+    {n:7,t:'Din Felsefesi',s:'21:33'},{n:8,t:'Siyaset Felsefesi',s:'30:15'},
+    {n:9,t:'Bilim Felsefesi',s:'16:49'},{n:10,t:'Felsefe Tarihi',s:'39:14'}
+  ],
+  din: [
+    {n:1,t:'İnanç 1',s:'41:20'},{n:2,t:'İnanç 2',s:'31:12'},
+    {n:3,t:'İnanç 3',s:'22:30'},{n:4,t:'Temizlik ve İbadet',s:'33:25'},
+    {n:5,t:'Yaşayan Dünya Dinleri – Hristiyanlık',s:'19:32'},
+    {n:6,t:'Yahudilik',s:'21:45'},{n:7,t:'Hint Dinleri',s:'31:34'},
+    {n:8,t:'Kur\'an\'ın Tarihi',s:'37:07'},{n:9,t:'Hz. Muhammed',s:'35:38'},
+    {n:10,t:'İslam Düşüncesi',s:'33:37'}
+  ],
+  har: [
+    {n:1,t:'İlk Harita Video Dersim',s:'19:41'},{n:2,t:'Dünyanın Dağlık Bölgeleri',s:'5:57'},
+    {n:3,t:'Yağışlı ve Kurak Bölgeler',s:'7:28'},{n:4,t:'Deprem Bölgeleri',s:'5:54'},
+    {n:5,t:'Okyanus Akıntıları',s:'5:20'},{n:6,t:'Kanallar ve Boğazlar',s:'7:02'},
+    {n:7,t:'Nüfuslu Bölgeler',s:'6:09'},{n:8,t:'Tüm Haritalar Tek Videoda',s:'44:17'},
+    {n:9,t:'Türkiye\'nin Akarsuları',s:'2:43'},{n:10,t:'TYT Haritalarla Coğrafya',s:'1:32:33'}
+  ]
+};
+
+// Günlük plan (30 günlük, 120-180 dk arası)
+const GUNLUK_PLAN = [
+  {
+    gun:'1. Gün', toplam:150,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'Temel Kavramlar – Sayı Kümeleri',sure:60},
+      {saat:'10:05',ders:'tur',konu:'Ses Bilgisi 1',sure:50},
+      {saat:'10:55',ders:'din',konu:'İnanç 1',sure:40}
+    ]
+  },
+  {
+    gun:'2. Gün', toplam:140,
+    slotlar:[
+      {saat:'09:00',ders:'bio',konu:'Canlıların Genel Özellikleri',sure:50},
+      {saat:'09:55',ders:'tar',konu:'Tarih ve Zaman',sure:50},
+      {saat:'10:50',ders:'har',konu:'Tüm Haritalar Tek Videoda',sure:40}
+    ]
+  },
+  {
+    gun:'3. Gün', toplam:165,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Fizik Bilimine Giriş',sure:60},
+      {saat:'10:05',ders:'geo',konu:'Doğruda Açı',sure:45},
+      {saat:'10:55',ders:'fel',konu:'Felsefeyle Tanışma',sure:60}
+    ]
+  },
+  {
+    gun:'4. Gün', toplam:155,
+    slotlar:[
+      {saat:'09:00',ders:'kim',konu:'Atom Modelleri',sure:55},
+      {saat:'10:00',ders:'cog',konu:'Atmosferin Katmanları',sure:60},
+      {saat:'11:05',ders:'tur',konu:'Yazım Kuralları',sure:40}
+    ]
+  },
+  {
+    gun:'5. Gün', toplam:135,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'Ardışık Sayılar',sure:55},
+      {saat:'10:00',ders:'tar',konu:'İlk Dönemler',sure:50},
+      {saat:'10:55',ders:'din',konu:'İbadet ve Temizlik',sure:30}
+    ]
+  },
+  {
+    gun:'6. Gün', toplam:175,
+    slotlar:[
+      {saat:'09:00',ders:'bio',konu:'Karbohidratlar',sure:65},
+      {saat:'10:10',ders:'fiz',konu:'Madde ve Özellikleri',sure:60},
+      {saat:'11:15',ders:'geo',konu:'Üçgende Açı',sure:50}
+    ]
+  },
+  {
+    gun:'7. Gün', toplam:120,
+    slotlar:[
+      {saat:'09:00',ders:'tur',konu:'Sözcükte Yapı',sure:60},
+      {saat:'10:05',ders:'fel',konu:'Bilgi Felsefesi',sure:60}
+    ]
+  },
+  {
+    gun:'8. Gün', toplam:150,
+    slotlar:[
+      {saat:'09:00',ders:'kim',konu:'Periyodik Sistem',sure:55},
+      {saat:'10:00',ders:'mat',konu:'Bölme Bölünebilme',sure:55},
+      {saat:'11:00',ders:'cog',konu:'Sıcaklık',sure:40}
+    ]
+  },
+  {
+    gun:'9. Gün', toplam:160,
+    slotlar:[
+      {saat:'09:00',ders:'tar',konu:'Türklerin İslamiyeti Kabulü',sure:65},
+      {saat:'10:10',ders:'bio',konu:'Proteinler',sure:55},
+      {saat:'11:10',ders:'har',konu:'Deprem Bölgeleri',sure:40}
+    ]
+  },
+  {
+    gun:'10. Gün', toplam:140,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Hareket – İvme',sure:60},
+      {saat:'10:05',ders:'geo',konu:'Dik Üçgen – Pisagor',sure:50},
+      {saat:'11:00',ders:'din',konu:'Dünya Dinleri',sure:30}
+    ]
+  },
+  {
+    gun:'11. Gün', toplam:165,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'Mutlak Değer',sure:65},
+      {saat:'10:10',ders:'tur',konu:'İsim ve Sıfat',sure:60},
+      {saat:'11:15',ders:'fel',konu:'Varlık Felsefesi',sure:40}
+    ]
+  },
+  {
+    gun:'12. Gün', toplam:145,
+    slotlar:[
+      {saat:'09:00',ders:'kim',konu:'Kimyasal Bağlar',sure:55},
+      {saat:'10:00',ders:'cog',konu:'Basınç ve Rüzgarlar',sure:60},
+      {saat:'11:05',ders:'tar',konu:'Selçuklu',sure:30}
+    ]
+  },
+  {
+    gun:'13. Gün', toplam:170,
+    slotlar:[
+      {saat:'09:00',ders:'bio',konu:'Enzimler',sure:60},
+      {saat:'10:05',ders:'fiz',konu:'Kuvvet – Newton',sure:65},
+      {saat:'11:15',ders:'har',konu:'Okyanus Akıntıları',sure:45}
+    ]
+  },
+  {
+    gun:'14. Gün', toplam:130,
+    slotlar:[
+      {saat:'09:00',ders:'geo',konu:'Benzerlik',sure:60},
+      {saat:'10:05',ders:'mat',konu:'Oran Orantı',sure:40},
+      {saat:'10:50',ders:'din',konu:'Kur\'an\'ın Tarihi',sure:30}
+    ]
+  },
+  {
+    gun:'15. Gün', toplam:180,
+    slotlar:[
+      {saat:'09:00',ders:'tur',konu:'Tamlamalar',sure:75},
+      {saat:'10:20',ders:'tar',konu:'Osmanlı Siyaseti',sure:60},
+      {saat:'11:25',ders:'fel',konu:'Ahlak Felsefesi',sure:45}
+    ]
+  },
+  {
+    gun:'16. Gün', toplam:145,
+    slotlar:[
+      {saat:'09:00',ders:'kim',konu:'Mol Kavramı',sure:65},
+      {saat:'10:10',ders:'bio',konu:'Hücre',sure:50},
+      {saat:'11:05',ders:'cog',konu:'İklim Tipleri',sure:30}
+    ]
+  },
+  {
+    gun:'17. Gün', toplam:165,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Isı ve Sıcaklık',sure:65},
+      {saat:'10:10',ders:'mat',konu:'Yüzde Problemleri',sure:60},
+      {saat:'11:15',ders:'har',konu:'Türkiye Yer Şekilleri',sure:40}
+    ]
+  },
+  {
+    gun:'18. Gün', toplam:135,
+    slotlar:[
+      {saat:'09:00',ders:'geo',konu:'Üçgende Alan',sure:55},
+      {saat:'10:00',ders:'tur',konu:'Zarf ve Edat',sure:50},
+      {saat:'10:55',ders:'din',konu:'Hz. Muhammed',sure:30}
+    ]
+  },
+  {
+    gun:'19. Gün', toplam:170,
+    slotlar:[
+      {saat:'09:00',ders:'tar',konu:'Dünya Gücü Osmanlı',sure:65},
+      {saat:'10:10',ders:'fel',konu:'Sanat Felsefesi',sure:55},
+      {saat:'11:10',ders:'bio',konu:'Ekoloji',sure:50}
+    ]
+  },
+  {
+    gun:'20. Gün', toplam:150,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'Kümeler',sure:65},
+      {saat:'10:10',ders:'kim',konu:'Karışımlar',sure:55},
+      {saat:'11:10',ders:'cog',konu:'Nüfus',sure:30}
+    ]
+  },
+  {
+    gun:'21. Gün', toplam:160,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Elektrostatik',sure:65},
+      {saat:'10:10',ders:'geo',konu:'Çemberde Açı',sure:55},
+      {saat:'11:10',ders:'har',konu:'Kanallar ve Boğazlar',sure:40}
+    ]
+  },
+  {
+    gun:'22. Gün', toplam:135,
+    slotlar:[
+      {saat:'09:00',ders:'tur',konu:'Fiilimsiler ve Çatı',sure:65},
+      {saat:'10:10',ders:'tar',konu:'Milli Mücadele',sure:55},
+      {saat:'11:10',ders:'din',konu:'İslam Düşüncesi',sure:15}
+    ]
+  },
+  {
+    gun:'23. Gün', toplam:175,
+    slotlar:[
+      {saat:'09:00',ders:'bio',konu:'Mitoz ve Mayoz',sure:75},
+      {saat:'10:20',ders:'mat',konu:'Fonksiyonlar',sure:65},
+      {saat:'11:30',ders:'fel',konu:'Din Felsefesi',sure:35}
+    ]
+  },
+  {
+    gun:'24. Gün', toplam:140,
+    slotlar:[
+      {saat:'09:00',ders:'kim',konu:'Asitler ve Bazlar',sure:65},
+      {saat:'10:10',ders:'cog',konu:'Türkiye Yer Şekilleri',sure:50},
+      {saat:'11:05',ders:'har',konu:'TYT Haritalarla Coğrafya',sure:25}
+    ]
+  },
+  {
+    gun:'25. Gün', toplam:165,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Manyetizma',sure:65},
+      {saat:'10:10',ders:'geo',konu:'Analitik Geometri',sure:60},
+      {saat:'11:15',ders:'tur',konu:'Anlatım Bozuklukları',sure:40}
+    ]
+  },
+  {
+    gun:'26. Gün', toplam:155,
+    slotlar:[
+      {saat:'09:00',ders:'tar',konu:'Atatürk ve İnkılap',sure:65},
+      {saat:'10:10',ders:'bio',konu:'Kalıtım',sure:65},
+      {saat:'11:20',ders:'din',konu:'Tekrar ve Pekiştirme',sure:25}
+    ]
+  },
+  {
+    gun:'27. Gün', toplam:145,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'Sayma ve Kombinasyon',sure:70},
+      {saat:'10:15',ders:'fel',konu:'Siyaset Felsefesi',sure:45},
+      {saat:'11:05',ders:'har',konu:'Harita Genel Tekrar',sure:30}
+    ]
+  },
+  {
+    gun:'28. Gün', toplam:170,
+    slotlar:[
+      {saat:'09:00',ders:'fiz',konu:'Optik – Aynalar',sure:70},
+      {saat:'10:15',ders:'kim',konu:'Kimya Her Yerde',sure:65},
+      {saat:'11:25',ders:'cog',konu:'Göçler',sure:35}
+    ]
+  },
+  {
+    gun:'29. Gün', toplam:160,
+    slotlar:[
+      {saat:'09:00',ders:'tur',konu:'Paragraf ve Anlam',sure:80},
+      {saat:'10:25',ders:'geo',konu:'Mercekler',sure:45},
+      {saat:'11:15',ders:'tar',konu:'II. Dünya Savaşı',sure:35}
+    ]
+  },
+  {
+    gun:'30. Gün – GENEL TEKRAR', toplam:180,
+    slotlar:[
+      {saat:'09:00',ders:'mat',konu:'TYT Matematik Genel Tekrar',sure:60},
+      {saat:'10:05',ders:'tur',konu:'TYT Türkçe Genel Tekrar',sure:60},
+      {saat:'11:10',ders:'bio',konu:'TYT Biyoloji Genel Tekrar',sure:60}
+    ]
+  }
+];
+
+const MOTIVASYONLAR = [
+  {e:'🌟',t:'Her sabah yeni bir başlangıç. Sen bunu başarabilirsin, Nihal!'},
+  {e:'💎',t:'Zorluk ne kadar büyükse, başarının tadı da o kadar güzel olur.'},
+  {e:'🦋',t:'Bugün ekeceğin tohumlar, yarın çiçek açacak.'},
+  {e:'🚀',t:'Hedefin TYT\'yi fethetmek – ve sen bunu yapacaksın!'},
+  {e:'✨',t:'Küçük adımlar büyük yolculuklar yaratır. Bugün bir adım at!'},
+  {e:'🌈',t:'Çalışmak yorucu ama başarısızlık daha yorucu olur.'},
+  {e:'🏆',t:'Sen TYT\'ye hazırlanıyorsun – bu zaten bir kahraman işi!'},
+  {e:'💪',t:'Beynin kaslarını bugün çalıştır, sonuçları gör!'},
+  {e:'🌸',t:'Her video izlediğinde, hayaline bir adım daha yaklaşıyorsun.'},
+  {e:'⚡',t:'Bugün çalışmak gelecekteki özgürlüğün temeli.'}
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  izlenenVideolar: {},  // {dersId_videoN: true}
+  bugunDak: 0,
+  streak: 0,
+  sonGun: null,
+  seciliDers: 'mat'
+};
+
+function kaydet() {
+  try { localStorage.setItem('nihal_tyt', JSON.stringify(state)); } catch(e) {}
+}
+function yukle() {
+  try {
+    const d = localStorage.getItem('nihal_tyt');
+    if (d) state = JSON.parse(d);
+  } catch(e) {}
+}
+
+// ============================================================
+// SPLASH
+// ============================================================
+function yaratYildizlar() {
+  const c = document.getElementById('starsContainer');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.animationDelay = Math.random()*3 + 's';
+    s.style.width = s.style.height = (4 + Math.random()*6) + 'px';
+    c.appendChild(s);
+  }
+}
+
+function startApp() {
+  const sp = document.getElementById('splash');
+  sp.classList.add('hide');
+  setTimeout(() => {
+    sp.style.display = 'none';
+    document.getElementById('app').classList.add('show');
+    initApp();
+  }, 600);
+}
+
+// ============================================================
+// APP INIT
+// ============================================================
+function initApp() {
+  yukle();
+  guncelleSeri();
+  renderHome();
+  renderPlan();
+  renderDersler();
+  renderVideoSelect();
+  showVideos('mat');
+  renderIlerleme();
+  guncelleDailyBar();
+  guncelleMotivasyon();
+}
+
+function guncelleSeri() {
+  const bugun = new Date().toDateString();
+  if (state.sonGun !== bugun) {
+    if (state.sonGun === new Date(Date.now() - 86400000).toDateString()) {
+      state.streak++;
+    } else if (state.sonGun !== bugun) {
+      state.streak = state.streak || 0;
+    }
+    state.bugunDak = 0;
+  }
+  state.sonGun = bugun;
+  kaydet();
+}
+
+function guncelleDailyBar() {
+  const min = state.bugunDak || 0;
+  const hedef = 150;
+  const pct = Math.min(100, Math.round(min / hedef * 100));
+  document.getElementById('todayMin').textContent = min;
+  document.getElementById('dailyPct').textContent = pct + '%';
+  document.getElementById('dailyFill').style.width = pct + '%';
+}
+
+function guncelleMotivasyon() {
+  const m = MOTIVASYONLAR[Math.floor(Math.random() * MOTIVASYONLAR.length)];
+  document.getElementById('motivCard').querySelector('.emoji').textContent = m.e;
+  document.getElementById('motivText').textContent = m.t;
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function hesaplaStats() {
+  let toplamDone = 0, toplamMin = 0;
+  DERSLER.forEach(d => {
+    const {done, min} = dersIlerleme(d.id);
+    toplamDone += done;
+    toplamMin += min;
+  });
+  const toplamVideo = DERSLER.reduce((a,d) => a + d.toplamVideo, 0);
+  const pct = toplamVideo ? Math.round(toplamDone / toplamVideo * 100) : 0;
+  return {toplamDone, toplamMin, pct};
+}
+
+function dersIlerleme(dersId) {
+  const videolar = VIDEOLAR[dersId] || [];
+  let done = 0, min = 0;
+  videolar.forEach(v => {
+    if (state.izlenenVideolar[dersId + '_' + v.n]) {
+      done++;
+      const [h,m,s] = (v.s.includes(':') ? v.s.split(':') : ['0','0','0']);
+      if (v.s.split(':').length === 3) {
+        min += parseInt(h)*60 + parseInt(m);
+      } else {
+        min += parseInt(v.s.split(':')[0]);
+      }
+    }
+  });
+  return {done, total: videolar.length, min};
+}
+
+function parseSure(s) {
+  const p = s.split(':');
+  if (p.length === 3) return parseInt(p[0])*60 + parseInt(p[1]);
+  if (p.length === 2) return parseInt(p[0]);
+  return 0;
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function renderHome() {
+  const st = hesaplaStats();
+  document.getElementById('streakVal').textContent = state.streak || 0;
+  document.getElementById('totalDoneVal').textContent = st.toplamDone;
+  document.getElementById('totalHours').textContent = Math.round(st.toplamMin / 60);
+  document.getElementById('totalPct').textContent = st.pct + '%';
+
+  // Bugünkü dersler (plan 1. günden)
+  const el = document.getElementById('todayLessons');
+  const gunPlan = GUNLUK_PLAN[0];
+  el.innerHTML = '';
+  gunPlan.slotlar.forEach(slot => {
+    const d = DERSLER.find(x => x.id === slot.ders);
+    if (!d) return;
+    el.innerHTML += `
+      <div class="plan-slot">
+        <div class="slot-time">${slot.saat}</div>
+        <div class="slot-dot" style="background:var(--rose)"></div>
+        <div class="slot-info">
+          <div class="slot-subj">${d.icon} ${d.ad}</div>
+          <div class="slot-desc">${slot.konu}</div>
+          <div class="slot-dur">${slot.sure} dakika</div>
+        </div>
+      </div>`;
+  });
+
+  // Ders dağılımı
+  const ov = document.getElementById('homeOverall');
+  ov.innerHTML = '';
+  DERSLER.forEach(d => {
+    const {done, total} = dersIlerleme(d.id);
+    const pct = total ? Math.round(done/total*100) : 0;
+    ov.innerHTML += `
+      <div class="overall-item">
+        <div class="ov-icon">${d.icon}</div>
+        <div class="ov-name">${d.ad}</div>
+        <div class="ov-track"><div class="ov-fill ${d.bar}" style="width:${pct}%"></div></div>
+        <div class="ov-right">
+          <div class="ov-pct">${pct}%</div>
+          <div class="ov-cnt">${done}/${total}</div>
+        </div>
+      </div>`;
+  });
+}
+
+// ============================================================
+// GÜNLÜK PLAN
+// ============================================================
+function renderPlan() {
+  const c = document.getElementById('planContainer');
+  c.innerHTML = '';
+  GUNLUK_PLAN.forEach((gun, i) => {
+    const renkler = {
+      mat:'#E8527A',geo:'#9B7DE8',fiz:'#82C8F5',kim:'#7EDDB8',
+      bio:'#FF9F43',tur:'#E91E63',tar:'#F5C842',cog:'#4CAF50',
+      fel:'#9C27B0',din:'#2196F3',har:'#795548'
+    };
+    let slotHtml = '';
+    gun.slotlar.forEach(slot => {
+      const d = DERSLER.find(x => x.id === slot.ders);
+      slotHtml += `
+        <div class="plan-slot">
+          <div class="slot-time">${slot.saat}</div>
+          <div class="slot-dot" style="background:${renkler[slot.ders]||'#ccc'}"></div>
+          <div class="slot-info">
+            <div class="slot-subj">${d ? d.icon+' '+d.ad : slot.ders}</div>
+            <div class="slot-desc">${slot.konu}</div>
+            <div class="slot-dur">${slot.sure} dk</div>
+          </div>
+        </div>`;
+    });
+    c.innerHTML += `
+      <div class="plan-day" id="planDay${i}">
+        <div class="plan-day-header" onclick="togglePlanDay(${i})">
+          <div>
+            <div class="plan-day-title">📅 ${gun.gun}</div>
+            <div class="plan-day-sub">${gun.slotlar.length} ders bloğu</div>
+          </div>
+          <div class="plan-day-badge">⏱️ ${gun.toplam} dk</div>
+        </div>
+        <div class="plan-day-body">${slotHtml}</div>
+      </div>`;
+  });
+  // İlk günü aç
+  document.getElementById('planDay0') && document.getElementById('planDay0').classList.add('open');
+}
+
+function togglePlanDay(i) {
+  const el = document.getElementById('planDay' + i);
+  el.classList.toggle('open');
+}
+
+// ============================================================
+// DERSLER
+// ============================================================
+function renderDersler() {
+  const c = document.getElementById('derslerContainer');
+  c.innerHTML = '';
+  DERSLER.forEach(d => {
+    const {done, total} = dersIlerleme(d.id);
+    const pct = total ? Math.round(done/total*100) : 0;
+    const toplam_saat = Math.round(d.toplamDak / 60);
+    c.innerHTML += `
+      <div class="lesson-card ${d.renk}" onclick="dersSeç('${d.id}')">
+        <div class="lc-icon ${d.renk}">${d.icon}</div>
+        <div class="lc-body">
+          <div class="lesson-title">${d.ad}</div>
+          <div class="lesson-meta">${d.toplamVideo} video • ~${toplam_saat} saat</div>
+          <div class="lesson-meta" style="margin-top:2px">${d.aciklama.substring(0,45)}...</div>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill ${d.bar}" style="width:${pct}%"></div></div>
+            <div class="prog-label">${done}/${total} video tamamlandı (${pct}%)</div>
+          </div>
+        </div>
+        <div class="lesson-dur">${pct}%</div>
+      </div>`;
+  });
+}
+
+function dersSeç(id) {
+  state.seciliDers = id;
+  showSection('videolar', null);
+  // nav butonunu güncelle
+  document.querySelectorAll('.nav-btn').forEach((b,i) => {
+    b.classList.toggle('active', i===3);
+  });
+  renderVideoSelect();
+  showVideos(id);
+}
+
+// ============================================================
+// VİDEOLAR
+// ============================================================
+function renderVideoSelect() {
+  const sel = document.getElementById('videoSelect');
+  sel.innerHTML = '';
+  DERSLER.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.icon + ' ' + d.ad;
+    if (d.id === state.seciliDers) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function showVideos(dersId) {
+  state.seciliDers = dersId;
+  const videolar = VIDEOLAR[dersId] || [];
+  const d = DERSLER.find(x => x.id === dersId);
+  const {done, total} = dersIlerleme(dersId);
+  const el = document.getElementById('videoList');
+  const card = document.getElementById('videoListCard');
+  card.querySelector('.card-title') && card.querySelector('.card-title').remove();
+  const title = document.createElement('div');
+  title.className = 'card-title';
+  title.innerHTML = `<span class="icon">${d ? d.icon : '📺'}</span>${d ? d.ad : ''} <span style="font-size:0.72rem;color:var(--muted);font-weight:600;margin-left:auto">${done}/${total}</span>`;
+  card.insertBefore(title, el);
+
+  el.innerHTML = '';
+  videolar.forEach(v => {
+    const key = dersId + '_' + v.n;
+    const izlendi = !!state.izlenenVideolar[key];
+    el.innerHTML += `
+      <div class="video-item" onclick="toggleVideo('${dersId}', ${v.n}, '${parseSure(v.s)}')">
+        <div class="video-num ${izlendi ? 'watched' : ''}">${izlendi ? '✓' : v.n}</div>
+        <div class="video-title">${v.t}</div>
+        <div class="video-time">${v.s}</div>
+      </div>`;
+  });
+}
+
+function toggleVideo(dersId, n, dakika) {
+  const key = dersId + '_' + n;
+  const izlendi = !!state.izlenenVideolar[key];
+  if (izlendi) {
+    delete state.izlenenVideolar[key];
+    state.bugunDak = Math.max(0, (state.bugunDak || 0) - parseInt(dakika));
+    showToast('Video işareti kaldırıldı');
+  } else {
+    state.izlenenVideolar[key] = true;
+    state.bugunDak = (state.bugunDak || 0) + parseInt(dakika);
+    showToast('✅ Harika! Video tamamlandı!');
+  }
+  kaydet();
+  showVideos(dersId);
+  renderDersler();
+  renderHome();
+  renderIlerleme();
+  guncelleDailyBar();
+}
+
+// ============================================================
+// İLERLEME
+// ============================================================
+function renderIlerleme() {
+  const el = document.getElementById('ilerlemeList');
+  el.innerHTML = '';
+  let toplamKalanDak = 0;
+  DERSLER.forEach(d => {
+    const {done, total, min} = dersIlerleme(d.id);
+    const pct = total ? Math.round(done/total*100) : 0;
+    const kalan = total - done;
+    const kalanDak = Math.round((d.toplamDak / d.toplamVideo) * kalan);
+    toplamKalanDak += kalanDak;
+    el.innerHTML += `
+      <div class="overall-item">
+        <div class="ov-icon">${d.icon}</div>
+        <div style="flex:1">
+          <div class="ov-name">${d.ad}</div>
+          <div class="ov-track" style="margin-top:0.3rem">
+            <div class="ov-fill ${d.bar}" style="width:${pct}%"></div>
+          </div>
+          <div style="font-size:0.65rem;color:var(--muted);font-weight:700;margin-top:0.15rem">
+            ${done}/${total} video • ${Math.round(min/60)} saat tamamlandı
+          </div>
+        </div>
+        <div class="ov-right">
+          <div class="ov-pct">${pct}%</div>
+          <div class="ov-cnt">${kalan} kaldı</div>
+        </div>
+      </div>`;
+  });
+
+  const toplamKalanSaat = Math.round(toplamKalanDak / 60);
+  const st = hesaplaStats();
+  document.getElementById('toplamKalan').innerHTML = `
+    Tamamlanan: <strong>${Math.round(st.toplamMin/60)} saat</strong><br>
+    Kalan: <strong>${toplamKalanSaat} saat</strong><br>
+    Günde 150 dk çalışırsan: <strong>${Math.ceil(toplamKalanDak / 150)} gün</strong> daha<br>
+    Genel ilerleme: <strong>${st.pct}%</strong> ✨
+  `;
+
+  // Rozetler
+  const r = document.getElementById('rozetler');
+  const st2 = hesaplaStats();
+  const rozetler = [
+    {icon:'🌱',ad:'Başlangıç',acik: st2.toplamDone >= 1},
+    {icon:'📚',ad:'10 Video',acik: st2.toplamDone >= 10},
+    {icon:'⚡',ad:'50 Video',acik: st2.toplamDone >= 50},
+    {icon:'🏆',ad:'100 Video',acik: st2.toplamDone >= 100},
+    {icon:'🔥',ad:'3 Günlük Seri',acik: state.streak >= 3},
+    {icon:'💎',ad:'7 Günlük Seri',acik: state.streak >= 7},
+    {icon:'🌟',ad:'%25 Tamamla',acik: st2.pct >= 25},
+    {icon:'🚀',ad:'%50 Tamamla',acik: st2.pct >= 50},
+  ];
+  r.innerHTML = '';
+  rozetler.forEach(rz => {
+    r.innerHTML += `
+      <div style="background:${rz.acik ? 'linear-gradient(135deg,#FEE8F0,#EDE8FE)' : '#F5F5F5'};
+        border-radius:12px;padding:0.75rem;text-align:center;
+        border:2px solid ${rz.acik ? 'var(--rose)' : 'transparent'};
+        opacity:${rz.acik ? 1 : 0.45}">
+        <div style="font-size:1.5rem">${rz.icon}</div>
+        <div style="font-size:0.7rem;font-weight:800;margin-top:0.2rem;color:var(--text)">${rz.ad}</div>
+        ${rz.acik ? '<div style="font-size:0.65rem;color:var(--rose);font-weight:700">Kazanıldı!</div>' : ''}
+      </div>`;
+  });
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+yaratYildizlar();
+</script>
+</body>
+</html>
